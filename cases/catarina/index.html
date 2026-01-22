@@ -1,0 +1,960 @@
+<!DOCTYPE html> <style>
+        /* ============================================
+           ESTILOS GLOBAIS - FONTE
+           ============================================ */
+        body {
+            font-family: 'Lexend', Arial, sans-serif !important;
+        }
+        
+        * {
+            font-family: 'Lexend', Arial, sans-serif !important;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            border: none;
+        }
+
+    /* ============================================
+       ESTILOS DO MENU HAMBÚRGUER (OFFCANVAS)
+       ============================================ */
+    #offcanvasNavbarDark {
+        background-color: #000000 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        overflow: visible !important;
+    }
+    
+    /* Garantir que o offcanvas e todos os seus elementos não sejam afetados pelo backdrop-filter do navbar */
+    #offcanvasNavbarDark,
+    #offcanvasNavbarDark.offcanvas,
+    #offcanvasNavbarDark.offcanvas-start,
+    #offcanvasNavbarDark .offcanvas-header,
+    #offcanvasNavbarDark .offcanvas-body,
+    .offcanvas#offcanvasNavbarDark {
+        background-color: #000000 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        z-index: 1055 !important;
+    }
+    
+    /* Garantir que durante a animação o conteúdo não seja cortado */
+    #offcanvasNavbarDark.offcanvas.showing,
+    #offcanvasNavbarDark.offcanvas.show,
+    #offcanvasNavbarDark.offcanvas.hiding {
+        overflow: visible !important;
+        overflow-x: visible !important;
+        overflow-y: visible !important;
+        clip-path: none !important;
+        -webkit-clip-path: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    
+    /* Durante toda a transição, manter o conteúdo visível */
+    #offcanvasNavbarDark.offcanvas {
+        overflow: visible !important;
+        clip-path: none !important;
+        -webkit-clip-path: none !important;
+    }
+    
+    #offcanvasNavbarDark .offcanvas-body {
+        overflow-x: visible !important;
+        clip-path: none !important;
+        -webkit-clip-path: none !important;
+    }
+    
+    /* Garantir que o header também não corte conteúdo */
+    #offcanvasNavbarDark .offcanvas-header {
+        overflow: visible !important;
+        clip-path: none !important;
+        -webkit-clip-path: none !important;
+    }
+    
+    /* Garantir que todos os elementos filhos não sejam cortados durante animação */
+    #offcanvasNavbarDark.offcanvas.showing *,
+    #offcanvasNavbarDark.offcanvas.show *,
+    #offcanvasNavbarDark.offcanvas.hiding * {
+        clip-path: none !important;
+        -webkit-clip-path: none !important;
+    }
+    
+    /* Garantir que o wrapper do offcanvas não corte conteúdo */
+    body.modal-open {
+        overflow: visible !important;
+    }
+    
+    /* Garantir que o backdrop do offcanvas não seja afetado pelo blur do navbar */
+    .offcanvas-backdrop {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    .offcanvas-body {
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE and Edge */
+        overflow-y: auto;
+        overflow-x: visible !important;
+    }
+
+    .offcanvas-body::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+    }
+
+    /* ============================================
+       ESTILOS DO HEADER (NAVBAR)
+       ============================================ */
+    /* Remover --bs-bg-opacity da classe .bg-dark e sobrescrever background */
+    .bg-dark {
+        --bs-bg-opacity: 1 !important;
+        background-color: #000000 !important;
+    }
+    
+    /* Garantir que o body.bg-dark não interfira no navbar */
+    body.bg-dark {
+        background-color: #000000 !important;
+    }
+    
+    /* Sobrescrever qualquer background do Bootstrap que use rgba com variáveis */
+    .bg-dark[style*="background-color"],
+    body.bg-dark {
+        background-color: #000000 !important;
+    }
+    
+    /* Aplicar APENAS ao topnavbar, NÃO ao offcanvas - Versão com botões brancos (cases) */
+    body > nav.navbar[aria-label="air"]:not(.offcanvas) {
+        background: rgba(0, 0, 0, 0.25) !important;
+        backdrop-filter: blur(40px) !important;
+        -webkit-backdrop-filter: blur(40px) !important;
+        height: 77px !important;
+        min-height: 77px !important;
+        max-height: 77px !important;
+        display: flex !important;
+        align-items: center !important;
+        padding-top: 15px !important;
+        will-change: auto;
+    }
+    
+    /* Centralizar conteúdo verticalmente na navbar */
+    nav.navbar[aria-label="air"] .container-fluid {
+        display: flex !important;
+        align-items: center !important;
+        padding-left: 40px !important;
+        padding-right: 40px !important;
+    }
+    
+    /* Espaçamento entre botões do header */
+    nav.navbar[aria-label="air"] .header-buttons {
+        gap: 12px !important;
+    }
+    
+    /* Aumentar padding interno dos botões para dar mais espaço do texto às bordas */
+    nav.navbar[aria-label="air"] .header-buttons .btn,
+    nav.navbar[aria-label="air"] .header-buttons a.btn,
+    nav.navbar[aria-label="air"] .header-buttons button.btn {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+    
+    /* Botão "Fale com a gente" transparente com bordas brancas */
+    nav.navbar[aria-label="air"] .header-buttons .btn-dark,
+    nav.navbar[aria-label="air"] .header-buttons button.btn-dark {
+        background-color: transparent !important;
+        color: #FFFFFF !important;
+        border: 1px solid #FFFFFF !important;
+        font-family: 'Lexend', Arial, sans-serif !important;
+    }
+    
+    /* Garantir que todos os botões do navbar tenham fallback fonts */
+    nav.navbar[aria-label="air"] .header-buttons .btn,
+    nav.navbar[aria-label="air"] .header-buttons a.btn,
+    nav.navbar[aria-label="air"] .header-buttons button.btn {
+        font-family: 'Lexend', Arial, sans-serif !important;
+    }
+    
+    /* Menu hambúrguer branco com 2 traços */
+    nav.navbar[aria-label="air"] .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22'/%3e%3c/svg%3e") !important;
+    }
+    
+    nav.navbar[aria-label="air"] .navbar-toggler {
+        border-color: #FFFFFF !important;
+    }
+
+    /* Header - Responsividade Mobile */
+    @media (max-width: 991.98px) {
+        .header-buttons.mobile-hidden {
+            display: none !important;
+        }
+    }
+
+    /* Header - Desktop */
+    @media (min-width: 992px) {
+        .header-container {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+        }
+    }
+
+    /* Background preto para area-title-wrapper */
+    .row.area-title-wrapper.mt-3 {
+        background-color: #000000 !important;
+    }
+
+        /* ============================================
+           ESTILOS DO RODAPÉ
+           ============================================ */
+        .footer-contact-title {
+            width: 100% !important;
+            max-width: 1792px !important;
+            height: auto !important;
+            min-height: 90px !important;
+            font-family: 'Lexend', sans-serif !important;
+            font-weight: 300 !important;
+            font-size: 128px !important;
+            line-height: 100% !important;
+            letter-spacing: -0.05em !important;
+            color: #FFFFFF !important;
+            margin: 0 !important;
+            margin-top: 0px !important;
+            margin-bottom: 120px !important;
+            box-sizing: border-box !important;
+        }
+
+        /* Responsividade para o título do rodapé */
+        @media (max-width: 1920px) {
+            .footer-contact-title {
+                width: 100% !important;
+                max-width: 1792px !important;
+                height: auto !important;
+                font-size: 96px !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-contact-title {
+                font-size: 64px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-contact-title {
+                font-size: 48px !important;
+            }
+        }
+
+        /* ============================================
+          ESTILOS DO RODAPÉ
+          ============================================ */
+        .footer-custom {
+            width: 100% !important;
+            max-width: 100% !important;
+            overflow-x: hidden !important;
+            box-sizing: border-box !important;
+        }
+        
+        .footer-custom .container-fluid {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            overflow: visible !important;
+        }
+        
+        .footer-custom .row {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-wrap: wrap !important;
+        }
+        
+        .footer-custom .col-sm-12,
+        .footer-custom .col-md-6,
+        .footer-custom .col-lg-4 {
+            box-sizing: border-box !important;
+        }
+        
+        /* Sobrescrever padding das colunas do footer */
+        .footer-custom .row > div:first-child {
+            padding-left: 0 !important;
+            padding-right: 10px !important;
+        }
+        
+        .footer-custom .row > div:nth-child(2) {
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+        }
+        
+        .footer-custom .row > div:nth-child(3) {
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+        }
+        
+        .footer-custom .row > div:nth-child(4) {
+            padding-left: 10px !important;
+            padding-right: 0 !important;
+        }
+        
+        /* Ajustar largura das colunas para melhor composição */
+        @media (min-width: 992px) {
+            .footer-custom .row {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                width: 100% !important;
+            }
+            .footer-custom .col-lg-4 {
+                flex: 0 0 25% !important;
+                max-width: 25% !important;
+                box-sizing: border-box !important;
+            }
+            .footer-custom .col-lg-3 {
+                flex: 0 0 25% !important;
+                max-width: 25% !important;
+                box-sizing: border-box !important;
+            }
+        }
+        
+        /* ============================================
+          ESTILOS DO RODAPÉ - CONTEÚDO
+          ============================================ */
+        .footer-section-title {
+            width: 100% !important;
+            max-width: 315px !important;
+            height: 16px !important;
+            font-family: 'Lexend', sans-serif !important;
+            font-weight: 700 !important;
+            font-size: 16px !important;
+            line-height: 100% !important;
+            letter-spacing: 0% !important;
+            color: #FFFFFF !important;
+            text-decoration: none !important;
+            margin: 0 !important;
+            margin-bottom: 8px !important;
+        }
+
+        .footer-section-text {
+            width: 100% !important;
+            max-width: 366px !important;
+            height: auto !important;
+            min-height: 80px !important;
+            font-family: 'Lexend', sans-serif !important;
+            font-weight: 300 !important;
+            font-size: 16px !important;
+            line-height: 100% !important;
+            letter-spacing: 0% !important;
+            color: #B0B0B0 !important;
+            margin: 0 !important;
+            margin-bottom: 10px !important;
+        }
+
+        .footer-email {
+            font-family: 'Lexend', sans-serif !important;
+            font-weight: 300 !important;
+            font-size: 16px !important;
+            color: #FFFFFF !important;
+            text-decoration: underline !important;
+            margin: 0 !important;
+            margin-bottom: 10px !important;
+        }
+
+        .footer-email a {
+            color: #FFFFFF !important;
+            text-decoration: underline !important;
+        }
+
+        .footer-link {
+            font-family: 'Lexend', sans-serif !important;
+            font-weight: 400 !important;
+            font-size: 16px !important;
+            line-height: 100% !important;
+            letter-spacing: 0% !important;
+            color: #FFFFFF !important;
+            text-decoration: underline !important;
+            cursor: pointer !important;
+        }
+
+        .footer-link:hover {
+            color: #B0B0B0 !important;
+        }
+
+        .footer-content-title {
+            width: 315px !important;
+            height: 16px !important;
+            font-family: 'Lexend', sans-serif !important;
+            font-weight: 700 !important;
+            font-size: 16px !important;
+            line-height: 100% !important;
+            letter-spacing: 0% !important;
+            color: #FF0000 !important;
+            text-decoration: none !important;
+            margin: 0 !important;
+            margin-bottom: 8px !important;
+        }
+
+        .footer-content-links {
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        .footer-content-links li {
+            margin-bottom: 5px !important;
+        }
+
+        .footer-content-link {
+            font-family: 'Lexend', sans-serif !important;
+            font-weight: 300 !important;
+            font-size: 16px !important;
+            line-height: 100% !important;
+            letter-spacing: 0% !important;
+            color: #FF0000 !important;
+            text-decoration: underline !important;
+        }
+
+        .footer-content-link:hover {
+            opacity: 0.8 !important;
+        }
+
+        .footer-social-links {
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        .footer-social-links li {
+            margin-bottom: 5px !important;
+        }
+
+        .footer-social-link {
+            font-family: 'Lexend', sans-serif !important;
+            font-weight: 300 !important;
+            font-size: 16px !important;
+            line-height: 100% !important;
+            letter-spacing: 0% !important;
+            color: #FFFFFF !important;
+            text-decoration: underline !important;
+        }
+
+        .footer-social-link:hover {
+            color: #B0B0B0 !important;
+        }
+
+        .footer-bottom {
+            margin-top: 60px !important;
+            padding-top: 40px !important;
+            border-top: none !important;
+        }
+
+        .footer-copyright {
+            width: 304px !important;
+            height: 20px !important;
+            font-family: 'Lexend', sans-serif !important;
+            font-weight: 400 !important;
+            font-size: 16px !important;
+            line-height: 100% !important;
+            letter-spacing: 0% !important;
+            color: #FFFFFF !important;
+            margin: 0 !important;
+            text-align: left !important;
+        }
+
+        .footer-privacy-link {
+            width: 311px !important;
+            height: 20px !important;
+            font-family: 'Lexend', sans-serif !important;
+            font-weight: 400 !important;
+            font-size: 16px !important;
+            line-height: 100% !important;
+            letter-spacing: 0% !important;
+            color: #FFFFFF !important;
+            text-decoration: underline !important;
+            margin: 0 auto !important;
+            display: block !important;
+            text-align: center !important;
+        }
+
+        .footer-privacy-link:hover {
+            color: #B0B0B0 !important;
+        }
+
+        .footer-logo-link {
+            display: inline-block !important;
+            width: 64px !important;
+            height: 37px !important;
+        }
+        
+        .footer-logo-link svg {
+            width: 64px !important;
+            height: 37px !important;
+        }
+
+        /* Responsividade do rodapé */
+        @media (max-width: 768px) {
+            .footer-section-title,
+            .footer-section-text,
+            .footer-email,
+            .footer-content-link,
+            .footer-social-link,
+            .footer-copyright,
+            .footer-privacy-link {
+                font-size: 16px !important;
+            }
+
+            .footer-bottom {
+                text-align: center !important;
+            }
+
+            .footer-bottom .col-lg-4 {
+                margin-bottom: 20px !important;
+            }
+        }
+    </style> <html lang="pt-BR"> <head><!-- Google Tag Manager --><script>
+            (function (w, d, s, l, i) {
+                w[l] = w[l] || [];
+                w[l].push({
+                    "gtm.start": new Date().getTime(),
+                    event: "gtm.js",
+                });
+                var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s),
+                    dl = l != "dataLayer" ? "&l=" + l : "";
+                j.async = true;
+                j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+                f.parentNode.insertBefore(j, f);
+            })(window, document, "script", "dataLayer", "GTM-TPL9XSP2");
+        </script><!-- End Google Tag Manager --><meta charset="UTF-8"><title>Air | Case Catarina: Influência Autêntica e Conexão de Marca</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Conheça o case da Catarina: conteúdo genuíno que fortaleceu marca, engajamento real e parcerias com marcas líderes."><meta name="robots" content="index, follow"><link rel="canonical"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Press+Start+2P&display=optional" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.4/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-DQvkBjpPgn7RC31MCQoOeC9TI2kdqa4+BSgNMNj8v77fdC77Kj5zpWFTJaaAoMbC" crossorigin="anonymous"><!-- Font Awesome 6 --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous"><link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png"><link rel="manifest" href="/images/favicon/site.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png"><link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png"><link rel="shortcut icon" href="/images/favicon/favicon.ico"><link rel="stylesheet" href="/_astro/airbnb.DQr4qlf5.css"></head> <body class="bg-dark"> <!-- Google Tag Manager (noscript) --> <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TPL9XSP2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript> <!-- End Google Tag Manager (noscript) -->    <nav class="navbar navbar-dark sticky-top z-3" aria-label="air">
+        <div class="container-fluid px-4 header-container"> <a class="navbar-brand" href="/"> <svg width="64"
+                    height="37" viewBox="0 0 77 45" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block; width: 64px; height: 37px;">
+                    <path
+                        d="M29.499 11.3669V15.3816C26.3671 12.3112 22.0748 10.4135 17.3456 10.4135C7.78127 10.4135 0 18.1715 0 27.7074C0 37.2432 7.78127 45 17.3456 45C22.0748 45 26.3671 43.1022 29.499 40.0318V43.9578H36.4024V11.3669H29.499ZM17.3456 38.4784C11.388 38.4784 6.54108 33.6459 6.54108 27.7074C6.54108 21.7688 11.388 16.9363 17.3456 16.9363C23.3033 16.9363 28.1489 21.7688 28.1489 27.7074C28.1489 33.6459 23.302 38.4784 17.3456 38.4784Z"
+                        fill="white"></path>
+                    <path d="M51.4548 11.3668H44.5513V43.9577H51.4548V11.3668Z" fill="white"></path>
+                    <path d="M51.4548 0H44.5513V7.14895H51.4548V0Z" fill="white"></path>
+                    <path
+                        d="M66.5068 14.1182V11.3674H59.6033V43.9583H66.5068V27.7065C66.5068 21.8136 71.0894 17.0203 77 17.0203V10.5496C73.0531 10.5496 69.4136 11.8813 66.5068 14.1182Z"
+                        fill="white"></path>
+                </svg> </a>
+            <div class="d-flex flex-row justify-content-md-center header-buttons mobile-hidden"> <a
+                    href="/" class="btn btn-light" aria-label="Home" style="width: 90px; height: 34px; border-radius: 17px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 400; white-space: nowrap; background-color: #FFFFFF; color: #000000; border: none; text-decoration: none; font-family: 'Lexend', Arial, sans-serif;">
+                    Home
+                </a> <a href="/solucoes" class="btn btn-light" aria-label="Soluções" style="width: 90px; height: 34px; border-radius: 17px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 400; white-space: nowrap; background-color: #FFFFFF; color: #000000; border: none; text-decoration: none; font-family: 'Lexend', Arial, sans-serif;">
+                    Soluções
+                </a>                 <a href="/sou-creator" class="btn btn-light" aria-label="Sou Creator" style="width: 90px; height: 34px; border-radius: 17px; padding: 0 16px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 400; white-space: nowrap; background-color: #FFFFFF; color: #000000; border: none; text-decoration: none; font-family: 'Lexend', Arial, sans-serif;">
+Sou Creator
+                </a> <a href="/sobre-nos" class="btn btn-light" aria-label="Sobre nós" style="width: 90px; height: 34px; border-radius: 17px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 400; white-space: nowrap; background-color: #FFFFFF; color: #000000; border: none; text-decoration: none; font-family: 'Lexend', Arial, sans-serif;">
+                    Sobre nós
+                </a> <a href="https://hub.air.com.vc/?product=Search" class="btn btn-light" aria-label="Acesse o AirSearch" style="min-width: 90px; height: 34px; border-radius: 17px; padding: 0 12px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 400; white-space: nowrap; background-color: #FFFFFF; color: #000000; border: none; text-decoration: none; font-family: 'Lexend', Arial, sans-serif;">
+                    Acesse o AirSearch
+                </a>                 <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#contactModal" aria-label="Fale com a gente" style="min-width: 90px; height: 34px; border-radius: 17px !important; padding: 0 12px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 400; white-space: nowrap; font-family: 'Lexend', Arial, sans-serif;">
+                    Fale com a gente
+                </button> </div> <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasNavbarDark" aria-controls="offcanvasNavbarDark"
+                aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
+            <div class="offcanvas offcanvas-start text-bg-dark w-100" tabindex="-1" id="offcanvasNavbarDark"
+                aria-labelledby="offcanvasNavbarDarkLabel" style="background-color: #000000 !important;">
+                <div class="offcanvas-header" style="padding: 0; position: relative; height: 77px; width: 100%; flex-shrink: 0;">
+                    <p class="h5 offcanvas-title" id="offcanvasNavbarDarkLabel" style="margin: 0; position: absolute; top: 20px; left: 32px; z-index: 1;"> 
+                        <svg width="64" height="37" viewBox="0 0 77 45" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block; width: 64px; height: 37px;">
+                            <path
+                                d="M29.499 11.3669V15.3816C26.3671 12.3112 22.0748 10.4135 17.3456 10.4135C7.78127 10.4135 0 18.1715 0 27.7074C0 37.2432 7.78127 45 17.3456 45C22.0748 45 26.3671 43.1022 29.499 40.0318V43.9578H36.4024V11.3669H29.499ZM17.3456 38.4784C11.388 38.4784 6.54108 33.6459 6.54108 27.7074C6.54108 21.7688 11.388 16.9363 17.3456 16.9363C23.3033 16.9363 28.1489 21.7688 28.1489 27.7074C28.1489 33.6459 23.302 38.4784 17.3456 38.4784Z"
+                                fill="white"></path>
+                            <path d="M51.4548 11.3668H44.5513V43.9577H51.4548V11.3668Z" fill="white"></path>
+                            <path d="M51.4548 0H44.5513V7.14895H51.4548V0Z" fill="white"></path>
+                            <path
+                                d="M66.5068 14.1182V11.3674H59.6033V43.9583H66.5068V27.7065C66.5068 21.8136 71.0894 17.0203 77 17.0203V10.5496C73.0531 10.5496 69.4136 11.8813 66.5068 14.1182Z"
+                                fill="white"></path>
+                        </svg>
+                    </p> 
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                        aria-label="Close" style="filter: invert(1); opacity: 1; position: absolute; top: 20px; right: 20px;"></button>
+                </div>
+                <div class="offcanvas-body" style="padding-top: 60px; padding-left: 32px; padding-right: 20px; padding-bottom: 40px; overflow-y: auto; overflow-x: hidden;">
+                    <ul class="navbar-nav justify-content-start flex-grow-1" style="list-style: none; padding: 0; margin: 0;">
+                        <li class="nav-item" style="margin-bottom: 15px;"> 
+                            <a class="nav-link active" aria-current="page" href="/" style="font-family: 'Lexend', Arial, sans-serif; font-weight: 300; font-size: clamp(48px, 12vw, 128px); line-height: 100%; letter-spacing: 0%; color: #FFFFFF; text-decoration: none !important; padding: 0; background: transparent; border: none; display: block;">Home</a> 
+                        </li>
+                        <li class="nav-item" style="margin-bottom: 15px;"> 
+                            <a class="nav-link" href="/solucoes" style="font-family: 'Lexend', Arial, sans-serif; font-weight: 300; font-size: clamp(48px, 12vw, 128px); line-height: 100%; letter-spacing: 0%; color: #FFFFFF; text-decoration: none; padding: 0; background: transparent; border: none; display: block;">Soluções</a> 
+                        </li>
+                        <li class="nav-item" style="margin-bottom: 15px;"> 
+                            <a class="nav-link" href="/sou-creator" style="font-family: 'Lexend', Arial, sans-serif; font-weight: 300; font-size: clamp(48px, 12vw, 128px); line-height: 100%; letter-spacing: 0%; color: #FFFFFF; text-decoration: none; padding: 0; background: transparent; border: none; display: block;">Sou Creator</a> 
+                        </li>
+                        <li class="nav-item" style="margin-bottom: 15px;"> 
+                            <a class="nav-link" href="/sobre-nos" style="font-family: 'Lexend', Arial, sans-serif; font-weight: 300; font-size: clamp(48px, 12vw, 128px); line-height: 100%; letter-spacing: 0%; color: #FFFFFF; text-decoration: none; padding: 0; background: transparent; border: none; display: block;">Sobre nós</a> 
+                        </li>
+                        <li class="nav-item" style="margin-bottom: 15px;"> 
+                            <a class="nav-link" href="/cases" style="font-family: 'Lexend', Arial, sans-serif; font-weight: 300; font-size: clamp(48px, 12vw, 128px); line-height: 100%; letter-spacing: 0%; color: #FFFFFF; text-decoration: none; padding: 0; background: transparent; border: none; display: block;">Cases</a> 
+                        </li>
+                        <li class="nav-item" style="margin-bottom: 15px;"> 
+                            <a class="nav-link" target="_blank"
+                                href="https://air.com.vc/blog" style="font-family: 'Lexend', Arial, sans-serif; font-weight: 300; font-size: clamp(48px, 12vw, 128px); line-height: 100%; letter-spacing: 0%; color: #FFFFFF; text-decoration: none; padding: 0; background: transparent; border: none; display: block;">Blog</a> 
+                        </li>
+                        <li class="nav-item" style="margin-bottom: 15px;"> 
+                            <a class="nav-link" href="/contato" style="font-family: 'Lexend', Arial, sans-serif; font-weight: 300; font-size: clamp(48px, 12vw, 128px); line-height: 100%; letter-spacing: 0%; color: #FFFFFF; text-decoration: none; padding: 0; background: transparent; border: none; display: block;">Contato</a> 
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav> <!-- Reutilize como componentes separados em Astro, se preferir --> <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true"> <div class="modal-dialog modal-lg modal-dialog-centered"> <div class="modal-content p-0 border-radius-0"> <!-- Modal Header --> <div class="modal-header border-0"> <p class="h5 modal-title fw-500" id="contactModalLabel">
+Inicie a conversa com a Air.
+</p> <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button> </div> <!-- Modal Body --> <div class="modal-body pt-0"> <p class="text-black fs-16 fw-300"> <strong class="fw-800">Preencha os campos abaixo</strong>
+e aguarde um dos nossos consultores entrar em contato.
+</p> <form id="contactForm" method="POST" class="mt-24"> <div class="row g-3"> <div class="col-md-6"> <input type="text" name="name" id="name" class="form-control" placeholder="*Nome" required> </div> <div class="col-md-6"> <input type="text" name="company" class="form-control" placeholder="*Empresa" required> </div> <div class="col-md-6"> <select name="job_title" class="form-select" required> <option value="">*Cargo na empresa</option> <option value="Sócio/ CEO / Proprietário (a)">Sócio/ CEO / Proprietário (a)</option> <option value="Diretor(a) de Vendas">Diretor(a) de Vendas</option> <option value="Diretor(a) de Marketing">Diretor(a) de Marketing</option> <option value="Diretor(a) Outras Áreas">Diretor(a) Outras Áreas</option> <option value="Gerente de Marketing">Gerente de Marketing</option> <option value="Gerente de Vendas">Gerente de Vendas</option> <option value="Coordenador(a)/Supervisor(a) de Marketing">Coordenador(a)/Supervisor(a) de Marketing</option> <option value="Coordenador(a)/Supervisor(a) de Vendas">Coordenador(a)/Supervisor(a) de Vendas</option> <option value="Analista/Assistente de Marketing">Analista/Assistente de Marketing</option> <option value="Analista/Assistente de Vendas">Analista/Assistente de Vendas</option> <option value="Vendedor(a) / Executivo(a) de Contas">Vendedor(a) / Executivo(a) de Contas</option> <option value="Estudante">Estudante</option> <option value="Outros Cargos">Outros Cargos</option> </select> </div> <div class="col-md-6"> <input type="tel" name="personal_phone" class="form-control" placeholder="*Telefone/Whatsapp" required pattern="(d{2}) d{4,5}-d{4}"> </div> <div class="col-md-6"> <input type="email" name="email" class="form-control" placeholder="*E-mail corporativo" required> </div> <div class="col-md-6"> <input type="text" name="cf_site_da_empresa" class="form-control" placeholder="*Site da empresa" required> </div> <div class="col-md-6"> <select name="cf_aircomvc_segmento_da_empresa" class="form-select" required> <option value="">*Segmento da empresa</option> <option value="Agronegócio">Agronegócio</option> <option value="Consultorias e Treinamentos">Consultorias e Treinamentos</option> <option value="Ecommerce">Ecommerce</option> <option value="Educação e Ensino">Educação e Ensino</option> <option value="Agência de Marketing e Publicidade">Agência de Marketing e Publicidade</option> <option value="Engenharia e Indústria Geral">Engenharia e Indústria Geral</option> <option value="Eventos">Eventos</option> <option value="Financeiro, Jurídico e Serviços Relacionados">Financeiro, Jurídico e Serviços
+                                    Relacionados</option> <option value="Governo e Órgãos Públicos">Governo e Órgãos Públicos</option> <option value="Hardware e Eletrônicos">Hardware e Eletrônicos</option> <option value="Imobiliárias">Imobiliárias</option> <option value="Mídia e Comunicação">Mídia e Comunicação</option> <option value="ONGs">ONGs</option> <option value="Saúde e Estética">Saúde e Estética</option> <option value="Seguros">Seguros</option> <option value="Serviços em Geral">Serviços em Geral</option> <option value="Serviços em RH e Coaching">Serviços em RH e Coaching</option> <option value="Software e Cloud">Software e Cloud</option> <option value="Telecomunicações">Telecomunicações</option> </select> </div> <div class="col-md-6"> <input type="text" name="cf_aircomvc_numero_de_funcionarios" class="form-control" placeholder="*Número de funcionários" required> </div> <div class="col-12 text-area-with-counter"> <textarea name="cf_mensagem" class="form-control" rows="8" maxlength="400" placeholder="Mensagem" required></textarea> <span id="message-text-area-counter" class="text-muted fs-12 text-area-counter">0/400</span> <small class="fw-300">*Preenchimento obrigatório</small> </div> </div> <div class="row"> <div class="col-11 me-auto"> <p class="mt-2 fs-12 fw-300 mt-32">
+Ao preencher o formulário, concordo em receber
+                                comunicações da empresa com conteúdos e
+                                informações relevantes. Ao informar meus dados,
+                                eu concordo com a <a class="text-black" href="/politica-de-privacidade" target="_blank">Política de Privacidade</a>.
+</p> <p class="mt-2 fs-12 fw-300">
+Você pode alterar suas permissões de comunicação
+                                a qualquer tempo. Nos comprometemos em guardar
+                                suas informações em segurança.
+</p> </div> </div> <input type="hidden" name="cf_origem_do_formulario" value="air.com.vc"> <div class="mt-3 d-flex justify-content-end"> <button type="submit" class="btn btn-dark">Enviar</button> </div> </form> </div> </div> </div> </div>  <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            $(document).ready(function () {
+                $('input[name="personal_phone"]')
+                    .mask("(00) 00000-0000")
+                    .attr("pattern", "\\(\\d{2}\\) \\d{4,5}-\\d{4}");
+            });
+
+            $("#contactModal select[name=job_title]").select2({
+                dropdownParent: $("#contactModal"),
+                minimumResultsForSearch: Infinity,
+                placeholder: "*Cargo na empresa",
+                allowClear: true,
+            });
+
+            $(
+                "#contactModal select[name=cf_aircomvc_segmento_da_empresa]",
+            ).select2({
+                dropdownParent: $("#contactModal"),
+                minimumResultsForSearch: Infinity,
+                placeholder: "*Segmento da empresa",
+                allowClear: true,
+            });
+
+            const selects = document.querySelectorAll("#contactModal select");
+            selects.forEach((select) => {
+                const $select = $(select);
+                $select.val(null).trigger("change");
+            });
+        });
+
+        document
+            .getElementById("contactForm")
+            .addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                let modalElement = document.getElementById("contactModal");
+                let modalInstance = bootstrap.Modal.getInstance(modalElement);
+
+                if (modalInstance) {
+                    modalInstance.hide();
+                }
+
+                setTimeout(() => {
+                    alert("Contato enviado com sucesso!");
+
+                    document.getElementById("contactForm").reset();
+
+                    setTimeout(() => {
+                        $("#contactModal select[name=job_title]")
+                            .val("")
+                            .trigger("change.select2");
+                        $(
+                            "#contactModal select[name=cf_aircomvc_segmento_da_empresa]",
+                        )
+                            .val("")
+                            .trigger("change.select2");
+                    }, 50);
+                }, 100);
+            });
+
+        document
+            .getElementById("contactForm")
+            .addEventListener("reset", function () {
+                setTimeout(() => {
+                    document.querySelector(
+                        'input[name="cf_origem_do_formulario"]',
+                    ).value = "air.com.vc";
+                }, 50);
+            });
+
+        document
+            .getElementById("contactModal")
+            .addEventListener("shown.bs.modal", function () {
+                document.getElementById("name").focus();
+            });
+    </script>  <!-- Modal --><div class="modal fade" id="supportCentralModal" tabindex="-1" aria-labelledby="supportCentralModalLabel" aria-hidden="true"> <div class="modal-dialog modal-lg modal-dialog-centered"> <div class="modal-content p-0 border-radius-0"> <!-- Modal Header --> <div class="modal-header border-0"> <p class="h5 modal-title fw-500" id="supportCentralModalLabel">
+Central de apoio
+</p> <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button> </div> <!-- Modal Body --> <div class="modal-body pt-0"> <p class="text-black fs-16">
+Aproveite a experiência completa dos nossos recursos
+                    disponíveis na <strong>Central de Apoio</strong>.
+</p> <form method="POST" class="mt-24"> <div class="row g-3"> <div class="col-md-12"> <input type="text" name="name" class="form-control" placeholder="*Nome" required> </div> <div class="col-md-12"> <input type="text" name="email" class="form-control" placeholder="*E-mail" required> </div> <div class="col-md-12"> <input type="text" name="company" class="form-control" placeholder="*indique o nome da sua empresa" required> </div> <div class="col-md-12"> <select name="topic" class="form-select" required> <option value="plataforma">Plataforma</option> <option value="comercial">Comercial</option> <option value="financeiro">Financeiro</option> <option value="outros_assuntos">Outros assuntos</option> </select> </div> <div class="col-12 text-area-with-counter"> <textarea name="message" class="form-control" rows="8" maxlength="400" placeholder="Assunto"></textarea> <span class="text-muted fs-12 text-area-counter">0/400</span> <small class="fw-300">*Preenchimento obrigatório</small> </div> </div> <div class="row"> <div class="col-11 me-auto"> <p class="mt-2 fs-12 fw-300 mt-32">
+Ao preencher o formulário, concordo em receber
+                                comunicações da empresa com conteúdos e
+                                informações relevantes. Ao informar meus dados,
+                                eu concordo com a <a class="text-black" href="/politica-de-privacidade" target="_blank">Política de Privacidade</a>.
+</p> <p class="mt-2 fs-12 fw-300">
+Você pode alterar suas permissões de comunicação
+                                a qualquer tempo. Nos comprometemos em guardar
+                                suas informações em segurança.
+</p> </div> </div> <div class="mt-3 d-flex justify-content-end"> <button type="button" class="btn btn-outline-dark me-3" data-bs-toggle="modal" data-bs-target="#supportCentralInicialModal">
+Voltar
+</button> <button type="submit" class="btn btn-dark">Enviar</button> </div> </form> </div> </div> </div> </div>  <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            $("#supportCentralModal select[name=topic]").select2({
+                dropdownParent: $("#supportCentralModal"),
+                minimumResultsForSearch: Infinity,
+                placeholder: "*Quero falar sobre",
+                allowClear: true,
+            });
+
+            $("[data-select-topic-value]").on("click", function () {
+                const selectValue = $(this).data("select-topic-value");
+                $("#supportCentralModal select[name=topic]")
+                    .val(selectValue)
+                    .trigger("change");
+            });
+        });
+    </script>  <!-- Modal --><div class="modal fade" id="supportCentralInicialModal" tabindex="-1" aria-labelledby="supportCentralInicialModalLabel" aria-hidden="true"> <div class="modal-dialog modal-lg modal-dialog-centered"> <div class="modal-content p-0 border-radius-0"> <!-- Modal Header --> <div class="modal-header border-0"> <p class="h5 modal-title fw-500 mt-2" id="supportCentralInicialModalLabel">
+Central de Apoio
+</p> <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button> </div> <!-- Modal Body --> <div class="modal-body pt-0"> <p class="text-black fs-16 fw-300">
+Aproveite a experiência completa dos nossos recursos
+                    disponíveis na <strong class="fw-800">Central de Apoio</strong>.
+</p> <p class="text-black fs-16"> <strong>Escolha sobre qual assunto precisa de suporte.</strong> </p> <div class="row g-3 mt-32"> <div class="col-md-12"> <button type="button" class="btn btn-dark w-100 mt-1 me-3" data-bs-toggle="modal" data-bs-target="#supportCentralModal" data-select-topic-value="plataforma">
+Suporte Plataforma AirSearch
+</button> </div> <div class="col-md-12"> <button type="button" class="btn btn-dark w-100 mt-1 me-3" data-bs-toggle="modal" data-bs-target="#supportCentralModal" data-select-topic-value="comercial">
+Suporte Campanhas Customizadas
+</button> </div> <div class="col-md-12"> <button type="button" class="btn btn-dark w-100 mt-1 me-3" data-bs-toggle="modal" data-bs-target="#supportCentralModal" data-select-topic-value="financeiro">
+Suporte Desk Research
+</button> </div> <div class="col-md-12"> <button type="button" class="btn btn-dark w-100 mt-1 me-3" data-bs-toggle="modal" data-bs-target="#supportCentralModal" data-select-topic-value="outros_assuntos">
+Suporte para não usuário
+</button> </div> <div class="col-md-12"> <button type="button" class="btn btn-dark w-100 mt-1 me-3" data-bs-toggle="modal" data-bs-target="#supportCentralModal" data-select-topic-value="">
+Não consigo fazer login
+</button> </div> </div> </div> </div> </div> </div>  <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            $("#supportCentralInicialModal select[name=topic]").select2({
+                dropdownParent: $("#supportCentralInicialModal"),
+                minimumResultsForSearch: Infinity,
+                placeholder: "*Quero falar sobre",
+                allowClear: true,
+            });
+
+            const selects = document.querySelectorAll(
+                "#supportCentralInicialModal select",
+            );
+            selects.forEach((select) => {
+                const $select = $(select);
+                $select.val(null).trigger("change");
+            });
+        });
+    </script>  <main>  <section class="hero-section text-white bg-black pb-5"> <div class="container-fluid pt-0 pb-5"> <div class="row area-title-wrapper mt-3 align-items-start"> <div class="col-auto"> <p class="text-muted area-title-label-3 mb-0" style="font-size: 18px !important;">Cases</p> </div> <div class="col-auto"> <h1 class="fw-500 h3 mb-0">Catarina Fashion Outlet</h1> </div> </div> </div> <div class="container d-flex align-items-center"> <div class="row w-100"> <div class="col-lg-8 col-md-8 d-flex flex-column justify-content-center text-start mb-5"> </div> </div> </div> <div class="container-fluid"> <div class="row"> <div class="col-12"> <div class="video-container"> <iframe src="https://www.youtube.com/embed/tC4XOR_5-8Q?autoplay=0&mute=0&controls=0&modestbranding=1&rel=0&playsinline=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
+                        </iframe> </div> </div> </div> </div> <div class="container"> <div class="row"> <div class="col-12"> <h2 class="fw-500 pt-5 pb-2 h3" style="font-size: 32px !important; font-family: 'Lexend', Arial, sans-serif !important;">Objetivo</h2> <p class="h5 text-muted" style="font-size: 28px !important; font-family: 'Lexend', Arial, sans-serif !important;">Ampliar a visibilidade do Catarina Fashion Outlet de forma contínua e estratégica, posicionando o espaço como uma referência em compras e lifestyle, atraindo novos públicos e gerando recorrência de visitas.</p> </div> </div> </div> </section> <section class="text-black bg-white pt-90"> <div class="container"> <div class="row"> <div class="col-12 col-lg-6 col-md-6 col-sm-12 col-xs-12"> <h3 class="h5">Desafio</h3> <p class="text-muted mt-3" style="font-size: 16px !important;">Fortalecer a presença digital do Catarina Fashion Outlet, mostrando a variedade de lojas, promoções e experiências disponíveis para os consumidores nas ativações e em datas sazonais.</p> </div> <div class="col-12 col-lg-6 col-md-6 col-sm-12 col-xs-12"> <h3 class="h5">O que fizemos</h3> <p class="text-muted mt-3" style="font-size: 16px !important;">Ao longo da campanha Always On, ativamos +20 influenciadores, que criaram conteúdos focados em lifestyle e dicas de compras. O Instagram foi o canal principal, explorando Reels e Stories para impulsionar a descoberta do outlet.</p> </div> </div> </div> </section> <section class="text-black bg-white pt-5 pb-4"> <div class="container"> <div class="row text-center gy-4"> <div class="col-12 text-start"> <h2 class="fw-500 h3">Os resultados:</h2> </div> </div> </div> </section> <section class="text-black bg-white pt-9 pb-5"> <div class="container-fluid"> <div class="row"> <div class="col-10 mx-auto"> <div class="container-fluid"> <div class="row"> <div class="col-xs-12 col-sm-12 col-md-3 py-sm-20px"> <p class="metric-title force text-center w-100 fs-sm-96"> 13,9M </p> <p class="fw-bold text-center w-100 pt-sm-8px fs-16 mb-0"> Seguidores impactados </p> </div> <div class="col-xs-12 col-sm-12 col-md-3 py-sm-20px"> <p class="metric-title force text-center w-100 fs-sm-96"> 2,9M </p> <p class="fw-bold text-center w-100 pt-sm-8px fs-16 mb-0"> Impressões totais </p> </div> <div class="col-xs-12 col-sm-12 col-md-3 py-sm-20px"> <p class="metric-title force text-center w-100 fs-sm-96"> 1,3M </p> <p class="fw-bold text-center w-100 pt-sm-8px fs-16 mb-0"> Contas alcançadas </p> </div> <div class="col-xs-12 col-sm-12 col-md-3 py-sm-20px"> <p class="metric-title force text-center w-100 fs-sm-96"> 5,2% </p> <p class="fw-bold text-center w-100 pt-sm-8px px-3 fs-16 mb-0"> Engajamento efetivo </p> </div> </div> </div> </div> </div> </div> <div class="container display-sm-none"> <div class="row mb-5 mt-80"> <div class="col-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 me-auto"> <h2 class="pb-4 h5">Diferencial Air</h2> <p class="text-muted" style="font-size: 16px !important;">O resultado foi uma forte conexão entre público e marca, consolidando o Catarina Fashion Outlet como um dos principais destinos de compras no Brasil!</p> </div> </div> </div> </section> <section class="text-white bg-black mt-90 pt-5 pb-160 mt-sm-0 pb-sm-0"> <div class="container-fluid"> <div class="row"> <p class="text-muted-b0 fw-300">Ver outros</p> </div> </div> <div class="container-fluid"> <div class="row align-items-start"> <div class="col-lg-3 col-md-6 col-6 mt-32"> <a href="/cases/c6" class="external_cases_slot text-decoration-none"> <img src="/images/cases_externa/c6_bg.png" class="img-fluid background"> <div class="overlay"></div> <img src="/images/cases_externa/c6_text.png" class="img-fluid logo"> </a> </div><div class="col-lg-3 col-md-6 col-6 mt-32"> <a href="/cases/airbnb" class="external_cases_slot text-decoration-none"> <img src="/images/cases_externa/airbnb_bg.png" class="img-fluid background"> <div class="overlay"></div> <img src="/images/cases_externa/airbnb_text.png" class="img-fluid logo"> </a> </div><div class="col-lg-3 col-md-6 col-6 mt-32"> <a href="/cases/swift" class="external_cases_slot text-decoration-none"> <img src="/images/cases_externa/swift_bg.png" class="img-fluid background"> <div class="overlay"></div> <img src="/images/cases_externa/swift_text.png" class="img-fluid logo"> </a> </div><div class="col-lg-3 col-md-6 col-6 mt-32"> <a href="/cases/fgv" class="external_cases_slot text-decoration-none"> <img src="/images/cases_externa/fgv_bg.png" class="img-fluid background"> <div class="overlay"></div> <img src="/images/cases_externa/fgv_text.png" class="img-fluid logo"> </a> </div> </div> </div> </section>  </main> <!-- <div class="floating-chat-window position-fixed bottom-0 end-0 m-3" style="bottom: 64px !important; z-index: 1;"> <div class="d-flex flex-column align-items-end justify-content-center"> <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#contactModal">
+Fale com a gente
+</button> </div> </div> -->     <footer class="footer-custom bg-black text-white pb-32 pt-32 pt-sm-8">
+        <div class="container-fluid" style="padding-left: 32px; padding-right: 32px; max-width: 100%;">
+            <h2 class="footer-contact-title">Contato</h2>
+            <div class="row" style="margin-left: 0; margin-right: 0;">
+                <!-- Coluna 1 -->
+                <div class="col-sm-12 col-md-6 col-lg-4 py-4" style="padding-left: 0 !important; padding-right: 0px !important;">
+                    <p class="footer-section-title">
+                        Central de Apoio
+                    </p>
+                    <p class="footer-section-text">
+                        Tem dúvidas técnicas, estratégicas ou financeiras? Converse com nosso time de especialistas e explore nossa
+                        <span class="footer-link" data-bs-toggle="modal" data-bs-target="#supportCentralInicialModal">
+                            Central de Apoio aqui!
+                        </span>
+                    </p>
+                    <p class="footer-section-title" style="margin-top: 150px !important;">
+                        RH
+                    </p>
+                    <p class="footer-section-text">
+                        Para nos enviar seu perfil ou currículo, inscreva-se em nosso banco de talentos.
+                    </p>
+                    <p class="footer-email">
+                        <a href="mailto:bancodetalentos@air.com.vc">bancodetalentos@air.com.vc</a>
+                    </p>
+                    <p class="footer-section-title" style="margin-top: 96px !important;">
+                        Endereço
+                    </p>
+                    <p class="footer-section-text mb-0" style="color: #B0B0B0 !important;">
+                        Avenida Eusébio Matoso, 690<br>
+                        São Paulo, Brasil<br>
+                        05423-000<br>
+                        +55 (11) 3069-0077
+                    </p>
+                </div>
+                <!-- Coluna 2 -->
+                <div class="col-sm-12 col-md-6 col-lg-4 py-4" style="padding-left: 10px !important; padding-right: 10px !important;">
+                    <p class="footer-section-title">
+                        Novos clientes
+                    </p>
+                    <p class="footer-section-text">
+                        Clientes interessados em trabalhar com a gente.
+                    </p>
+                    <p class="footer-email">
+                        <a href="mailto:clientes@air.com.vc">clientes@air.com.vc</a>
+                    </p>
+                    <p class="footer-section-title" style="margin-top: 120px !important;">
+                        Mídia
+                    </p>
+                    <p class="footer-section-text">
+                        Veículos interessados em fornecer serviços de mídia para nossos clientes.
+                    </p>
+                    <p class="footer-email">
+                        <a href="mailto:midia@air.com.vc">midia@air.com.vc</a>
+                    </p>
+                </div>
+                <!-- Coluna 3 -->
+                <div class="col-sm-12 col-md-6 col-lg-4 py-4" style="padding-left: 10px !important; padding-right: 10px !important;">
+                    <p class="footer-section-title">
+                        Creators
+                    </p>
+                    <p class="footer-section-text">
+                        Ações com influenciadores, mídia kit, portfólio, parcerias.
+                    </p>
+                    <p class="footer-email">
+                        <a href="mailto:creators@air.com.vc">creators@air.com.vc</a>
+                    </p>
+                    <p class="footer-section-title" style="margin-top: 120px !important;">
+                        Imprensa
+                    </p>
+                    <p class="footer-section-text">
+                        Eventos, divulgações e notícias.
+                    </p>
+                    <p class="footer-email">
+                        <a href="mailto:imprensa@air.com.vc">imprensa@air.com.vc</a>
+                    </p>
+                </div>
+                <!-- Coluna 4 -->
+                <div class="col-sm-12 col-md-6 col-lg-3 py-4" style="padding-left: 10px !important; padding-right: 0 !important;">
+                    <p class="footer-content-title">
+                        Conteúdos para você
+                    </p>
+                    <ul class="list-unstyled footer-content-links mb-0">
+                        <li><a href="#" target="_blank" class="footer-content-link">Pesquisas</a></li>
+                        <li><a href="#" target="_blank" class="footer-content-link">Estudos</a></li>
+                        <li><a href="#" target="_blank" class="footer-content-link">Podcasts</a></li>
+                        <li><a href="#" target="_blank" class="footer-content-link">Vídeocasts</a></li>
+                    </ul>
+                    <p class="footer-section-title" style="margin-top: 110px !important;">
+                        Redes sociais
+                    </p>
+                    <ul class="list-unstyled footer-content-links mb-0">
+                        <li><a href="https://www.instagram.com/air.com.vc/" target="_blank" class="footer-social-link">Instagram</a></li>
+                        <li><a href="https://www.tiktok.com/@air.com.vc" target="_blank" class="footer-social-link">TikTok</a></li>
+                        <li><a href="https://www.linkedin.com/company/air-com-vc/?viewAsMember=true" target="_blank" class="footer-social-link">LinkedIn</a></li>
+                        <li><a href="https://www.youtube.com/@aircomvc" target="_blank" class="footer-social-link">Youtube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Rodapé inferior -->
+            <div class="footer-bottom mt-5" style="display: flex; justify-content: space-between; align-items: center; width: 100%; position: relative;">
+                <p class="footer-copyright mb-0" style="flex: 0 0 auto; margin: 0;">
+                    Todos os direitos reservados. Air® 2025.
+                </p>
+                <a href="/politica-de-privacidade" class="footer-privacy-link" style="position: absolute; left: 50%; transform: translateX(-50%);">
+                    Política de Privacidade e Termos de Uso
+                </a>
+                <a href="/" class="footer-logo-link" style="flex: 0 0 auto; margin-left: auto;">
+                    <svg width="64" height="37" viewBox="0 0 87 51" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block;">
+                        <path d="M33.3299 12.8823V17.4323C29.7913 13.9526 24.9417 11.8018 19.5983 11.8018C8.79181 11.8018 0 20.5942 0 31.4015C0 42.2088 8.79181 50.9998 19.5983 50.9998C24.9417 50.9998 29.7913 48.849 33.3299 45.3693V49.8187H41.1299V12.8823H33.3299ZM19.5983 43.6087C12.867 43.6087 7.39056 38.1319 7.39056 31.4015C7.39056 24.6712 12.867 19.1944 19.5983 19.1944C26.3296 19.1944 31.8045 24.6712 31.8045 31.4015C31.8045 38.1319 26.3281 43.6087 19.5983 43.6087Z" fill="white"></path>
+                        <path d="M58.1369 12.8823H50.3369V49.8187H58.1369V12.8823Z" fill="white"></path>
+                        <path d="M58.1369 0H50.3369V8.10215H58.1369V0Z" fill="white"></path>
+                        <path d="M75.144 16.0005V12.8829H67.344V49.8193H75.144V31.4006C75.144 24.722 80.3218 19.2895 86.9999 19.2895V11.9561C82.5405 11.9561 78.4284 13.4653 75.144 16.0005Z" fill="white"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer> <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script> <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js" defer></script> <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.4/dist/js/bootstrap.bundle.min.js" integrity="sha384-YUe2LzesAfftltw+PEaao2tjU/QATaW/rOitAq67e0CT0Zi2VVRL0oC4+gAaeBKu" defer crossorigin="anonymous"></script> <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js" defer></script> 
+    <script>
+        // Desabilitar backdrop-filter do navbar quando o offcanvas abre
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.querySelector('body > nav.navbar[aria-label="air"]');
+            const offcanvas = document.getElementById('offcanvasNavbarDark');
+            
+            if (navbar && offcanvas) {
+                const offcanvasBody = offcanvas.querySelector('.offcanvas-body');
+                
+                // Quando o offcanvas abre
+                offcanvas.addEventListener('show.bs.offcanvas', function() {
+                    navbar.style.setProperty('backdrop-filter', 'none', 'important');
+                    navbar.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
+                    // Garantir overflow visible durante abertura
+                    if (offcanvasBody) {
+                        offcanvasBody.style.overflowX = 'visible';
+                    }
+                });
+                
+                // Quando o offcanvas começa a fechar - garantir que o conteúdo não seja cortado
+                offcanvas.addEventListener('hide.bs.offcanvas', function() {
+                    navbar.style.setProperty('backdrop-filter', 'blur(40px)', 'important');
+                    navbar.style.setProperty('-webkit-backdrop-filter', 'blur(40px)', 'important');
+                    // Manter overflow visible durante a animação de fechamento
+                    offcanvas.style.overflow = 'visible';
+                    offcanvas.style.overflowX = 'visible';
+                    offcanvas.style.overflowY = 'visible';
+                    offcanvas.style.clipPath = 'none';
+                    offcanvas.style.webkitClipPath = 'none';
+                    if (offcanvasBody) {
+                        offcanvasBody.style.overflowX = 'visible';
+                        offcanvasBody.style.overflowY = 'visible';
+                        offcanvasBody.style.clipPath = 'none';
+                        offcanvasBody.style.webkitClipPath = 'none';
+                    }
+                    // Garantir que o body não corte durante a animação
+                    document.body.style.overflow = 'visible';
+                });
+                
+                // Quando o offcanvas terminou de fechar completamente - garantir que o backdrop seja removido
+                offcanvas.addEventListener('hidden.bs.offcanvas', function() {
+                    // Remover o backdrop manualmente se ainda existir
+                    const backdrop = document.querySelector('.offcanvas-backdrop');
+                    if (backdrop) {
+                        backdrop.remove();
+                    }
+                    // Garantir que o body não tenha a classe modal-open
+                    document.body.classList.remove('modal-open');
+                    document.body.style.overflow = '';
+                    document.body.style.paddingRight = '';
+                    // Restaurar overflow padrão após fechamento
+                    offcanvas.style.overflow = '';
+                    if (offcanvasBody) {
+                        offcanvasBody.style.overflowX = '';
+                        offcanvasBody.style.overflowY = '';
+                    }
+                });
+            }
+
+            // Fechar o menu hambúrguer quando um link é clicado
+            const offcanvasInstance = bootstrap.Offcanvas.getInstance(offcanvas);
+            const navLinks = offcanvas.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(function(link) {
+                link.addEventListener('click', function() {
+                    if (offcanvasInstance) {
+                        offcanvasInstance.hide();
+                    }
+                });
+            });
+        });
+    </script>
+  </body></html>
